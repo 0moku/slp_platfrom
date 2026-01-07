@@ -1,0 +1,33 @@
+{% extends 'materials/base.html' %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1>자료 카테고리</h1>
+    <p class="text-muted">원하시는 치료 영역을 선택해주세요.</p>
+</div>
+
+<div class="row">
+    {% for category in categories %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm hover-effect">
+            <div class="card-body text-center">
+                <h3 class="card-title text-primary">{{ category.name }}</h3>
+                <hr>
+                
+                <ul class="list-unstyled">
+                    {% for child in category.children.all %}
+                        <li class="mb-2">
+                            <a href="{% url 'materials:detail' child.id %}" class="text-decoration-none text-dark fw-bold">
+                                {{ child.name }}
+                            </a>
+                            </li>
+                    {% empty %}
+                        <li class="text-muted small">하위 항목 없음</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

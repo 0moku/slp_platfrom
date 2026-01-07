@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ material.title }} - 뷰어</title>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #525659; }
+        
+        /* 1. PDF를 보여주는 액자 (꽉 찬 화면) */
+        .pdf-frame {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+        }
+
+        /* 2. 워터마크 컨테이너 (화면 덮개) */
+        .watermark-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; /* 클릭은 통과되게 해서 PDF 스크롤 가능하게 함 */
+            z-index: 9999; /* 제일 위에 뜸 */
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-content: space-around;
+            overflow: hidden;
+        }
+
+        /* 3. 워터마크 텍스트 스타일 */
+        .watermark-text {
+            color: rgba(255, 0, 0, 0.15); /* 붉은색, 투명도 15% */
+            font-size: 20px;
+            font-weight: bold;
+            transform: rotate(-45deg); /* 45도 회전 */
+            user-select: none; /* 드래그 방지 */
+            width: 200px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark-container">
+        {% for i in "x"|rjust:"50" %}
+            <div class="watermark-text">
+                {{ user.username }}<br>
+                {{ user.userprofile.subscription_expiry|date:"Y-m-d" }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <iframe src="{{ material.pdf_file.url }}#toolbar=0" class="pdf-frame"></iframe>
+</body>
+</html>
