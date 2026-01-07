@@ -1,33 +1,22 @@
 {% extends 'materials/base.html' %}
 
 {% block content %}
-<div class="text-center mb-5">
-    <h1>자료 카테고리</h1>
-    <p class="text-muted">원하시는 치료 영역을 선택해주세요.</p>
-</div>
-
 <div class="row">
-    {% for category in categories %}
-    <div class="col-md-4 mb-4">
-        <div class="card h-100 shadow-sm hover-effect">
-            <div class="card-body text-center">
-                <h3 class="card-title text-primary">{{ category.name }}</h3>
-                <hr>
-                
-                <ul class="list-unstyled">
-                    {% for child in category.children.all %}
-                        <li class="mb-2">
-                            <a href="{% url 'materials:detail' child.id %}" class="text-decoration-none text-dark fw-bold">
-                                {{ child.name }}
-                            </a>
-                            </li>
-                    {% empty %}
-                        <li class="text-muted small">하위 항목 없음</li>
-                    {% endfor %}
-                </ul>
+    {% include 'materials/sidebar.html' %}
+
+    <div class="col-md-8 col-lg-9">
+        <div class="p-5 mb-4 bg-white rounded-3 shadow-sm border text-center" style="min-height: 400px; display: flex; flex-direction: column; justify-content: center;">
+            <div class="container-fluid">
+                <h1 class="display-5 fw-bold text-primary mb-3">언어치료 자료실</h1>
+                <p class="fs-5 text-muted">
+                    왼쪽 카테고리에서 원하시는 주제를 선택해주세요.<br>
+                    선택하신 주제의 자료 목록이 <strong>바로 여기</strong>에 나타납니다.
+                </p>
+                <div class="mt-4">
+                    <span class="fs-1">👈</span>
+                </div>
             </div>
         </div>
     </div>
-    {% endfor %}
 </div>
 {% endblock %}

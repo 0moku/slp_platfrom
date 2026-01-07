@@ -15,4 +15,7 @@ urlpatterns = [
 
     # PDF 뷰어 전용 주소
     path('pdf_view/<int:pk>/', views.pdf_view, name='pdf_view'),
+
+    # 영상 뷰어 전용 주소
+    path('video_view/<int:pk>/', views.video_view, name='video_view'),
 ]

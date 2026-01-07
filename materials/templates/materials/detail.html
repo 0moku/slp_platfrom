@@ -1,44 +1,74 @@
 {% extends 'materials/base.html' %}
 
 {% block content %}
-<div class="mb-4">
-    <a href="{% url 'materials:index' %}" class="btn btn-outline-secondary btn-sm mb-3">← 목록으로</a>
-    <h2>📂 {{ category.name }}</h2>
-    <p class="text-muted">총 {{ materials.count }}개의 자료가 있습니다.</p>
-</div>
+<div class="row">
+    {% include 'materials/sidebar.html' %}
 
-<div class="list-group">
-    {% for material in materials %}
-    <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-        <div>
-            <h5 class="mb-1">
-                {% if material.is_premium %}
-                    <span class="badge bg-warning text-dark">Premium</span>
-                {% else %}
-                    <span class="badge bg-success">Free</span>
-                {% endif %}
-                {{ material.title }}
-            </h5>
-            <small class="text-muted">{{ material.created_at|date:"Y-m-d" }}</small>
-        </div>
+    <div class="col-md-8 col-lg-9">
         
-        <div>
-            {% if not material.is_premium or is_subscribed %}
-                {% if material.pdf_file %}
-                    <a href="{% url 'materials:pdf_view' material.id %}" class="btn btn-primary btn-sm" target="_blank">📄 PDF 보기 (워터마크 적용)</a>
-                {% elif material.youtube_url %}
-                    <a href="{{ material.youtube_url }}" class="btn btn-danger btn-sm" target="_blank">▶️ 영상 보기</a>
-                {% endif %}
-            
-            {% else %}
-                <button class="btn btn-secondary btn-sm" disabled>🔒 구독 필요</button>
-            {% endif %}
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+            <h2 class="fw-bold m-0">📂 {{ category.name }}</h2>
+            <span class="text-muted small">총 {{ materials.count }}개의 자료</span>
+        </div>
+
+        {% if not is_subscribed %}
+        <div class="alert alert-warning border-0 shadow-sm mb-4" role="alert">
+            🔐 <strong>구독이 필요합니다!</strong> 미리보기만 가능하며, 본문 확인은 구독 후 가능합니다.
+        </div>
+        {% endif %}
+
+        <div class="row">
+            {% for material in materials %}
+            <div class="col-12 mb-3">
+                <div class="card shadow-sm border-0 hover-effect">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-start">
+                            <div class="me-3">
+                                <h5 class="card-title fw-bold text-dark">
+                                    {% if material.is_premium %}
+                                        <span class="badge bg-warning text-dark me-1" style="font-size: 0.7em;">Premium</span>
+                                    {% else %}
+                                        <span class="badge bg-success me-1" style="font-size: 0.7em;">Free</span>
+                                    {% endif %}
+                                    {{ material.title }}
+                                </h5>
+                                <p class="card-text text-muted mb-2">{{ material.description|truncatechars:100 }}</p>
+                                <small class="text-secondary">{{ material.created_at|date:"Y.m.d" }} 등록</small>
+                            </div>
+                            
+                            <div class="d-flex flex-column gap-2" style="min-width: 120px;">
+                                {% if not material.is_premium or is_subscribed %}
+                                    {% if material.pdf_file %}
+                                        <a href="{% url 'materials:pdf_view' material.id %}" class="btn btn-primary btn-sm w-100" target="_blank">
+                                            📄 PDF 보기
+                                        </a>
+                                    {% endif %}
+                                    
+                                    {% if material.video_file %}
+                                        <a href="{% url 'materials:video_view' material.id %}" class="btn btn-danger btn-sm w-100" target="_blank">
+                                            🎬 영상 재생
+                                        </a>
+                                    {% elif material.youtube_url %}
+                                        <a href="{{ material.youtube_url }}" class="btn btn-outline-danger btn-sm w-100" target="_blank">
+                                            ▶️ 유튜브
+                                        </a>
+                                    {% endif %}
+                                
+                                {% else %}
+                                    <button class="btn btn-secondary btn-sm w-100" disabled>🔒 구독 필요</button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="text-muted fs-1 mb-3">📭</div>
+                <p class="text-muted">등록된 자료가 없습니다.</p>
+            </div>
+            {% endfor %}
         </div>
     </div>
-    {% empty %}
-        <div class="alert alert-light text-center">
-            아직 등록된 자료가 없습니다. 😅
-        </div>
-    {% endfor %}
 </div>
 {% endblock %}

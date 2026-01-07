@@ -1,0 +1,62 @@
+<div class="col-md-4 col-lg-3 mb-4">
+    <div class="sticky-top" style="top: 20px;"> <h4 class="mb-3 fw-bold text-primary">📚 자료 탐색</h4>
+        
+        <div class="accordion" id="categoryAccordion">
+            {% for root in categories %}
+            <div class="accordion-item border-0 shadow-sm mb-2">
+                <h2 class="accordion-header" id="heading{{ root.id }}">
+                    <button class="accordion-button {% if current_category.parent.parent != root and current_category.parent != root %}collapsed{% endif %} fw-bold" 
+                            type="button" 
+                            data-bs-toggle="collapse" 
+                            data-bs-target="#collapse{{ root.id }}">
+                        {{ root.name }}
+                    </button>
+                </h2>
+                
+                <div id="collapse{{ root.id }}" 
+                     class="accordion-collapse collapse {% if current_category.parent.parent == root or current_category.parent == root %}show{% endif %}" 
+                     data-bs-parent="#categoryAccordion">
+                    <div class="accordion-body p-0 bg-light">
+                        
+                        <div class="accordion accordion-flush" id="subAccordion{{ root.id }}">
+                            {% for child in root.children.all %}
+                            <div class="accordion-item bg-transparent">
+                                <h2 class="accordion-header" id="subHeading{{ child.id }}">
+                                    <button class="accordion-button {% if current_category.parent != child and current_category != child %}collapsed{% endif %} small py-2" 
+                                            type="button" 
+                                            data-bs-toggle="collapse" 
+                                            data-bs-target="#subCollapse{{ child.id }}">
+                                        └ {{ child.name }}
+                                    </button>
+                                </h2>
+
+                                <div id="subCollapse{{ child.id }}" 
+                                     class="accordion-collapse collapse {% if current_category.parent == child or current_category == child %}show{% endif %}" 
+                                     data-bs-parent="#subAccordion{{ root.id }}">
+                                    <div class="accordion-body p-2 ps-4">
+                                        
+                                        <div class="list-group list-group-flush">
+                                            {% for grandchild in child.children.all %}
+                                            <a href="{% url 'materials:detail' grandchild.id %}" 
+                                               class="list-group-item list-group-item-action py-1 bg-transparent border-0 small 
+                                                      {% if current_category == grandchild %}text-primary fw-bold{% else %}text-secondary{% endif %}">
+                                                - {{ grandchild.name }}
+                                            </a>
+                                            {% empty %}
+                                                <span class="small text-muted ps-2">(하위 없음)</span>
+                                            {% endfor %}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
